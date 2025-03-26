@@ -32,7 +32,7 @@ const Tables = () => {
   }, [chipFilter]);
 
   useEffect(() => {
-    fetch('https://d206-212-252-137-179.ngrok-free.app/users/login', {
+    fetch('http://ec2-16-171-11-11.eu-north-1.compute.amazonaws.com:3000/users/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
