@@ -4,6 +4,7 @@ import CustomHeader from '@/Components/_GlobalCompoents/CustomHeader';
 import HorizontalChipFilter from '@/Components/_GlobalCompoents/HorizontalChipFilter';
 import TableList from '@/Components/_PageComponents/Table/TableList';
 import { Fragment, useEffect, useState } from 'react';
+import { Alert } from 'react-native';
 
 const Tables = () => {
   const [chipFilter, setChipFilter] = useState(0);
@@ -31,7 +32,7 @@ const Tables = () => {
   }, [chipFilter]);
 
   useEffect(() => {
-    fetch('http://ec2-16-171-11-11.eu-north-1.compute.amazonaws.com:3000/users/login', {
+    fetch('https://d206-212-252-137-179.ngrok-free.app/users/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -50,6 +51,7 @@ const Tables = () => {
       .then((data) => {
         console.log('JWT Token:', data);
         console.log('JWT Token:', data.token);
+        Alert.alert('uyarı', data.message);
       })
       .catch((error) => {
         console.error('Hata:', error);
